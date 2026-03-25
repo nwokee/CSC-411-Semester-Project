@@ -2,15 +2,15 @@ module Api
   module V1
     class LabResultsController < BaseController
       def index
-        results = LabResult.includes(lab_order: [:doctor, :laboratory])
+        results = LabResult.includes(lab_order: [ :doctor, :laboratory ])
                            .order(received_at: :desc)
         render json: results.as_json(
           include: {
             lab_order: {
-              only: [:id, :patient_name, :status],
+              only: [ :id, :patient_name, :status ],
               include: {
-                doctor:     { only: [:id, :name] },
-                laboratory: { only: [:id, :name] }
+                doctor:     { only: [ :id, :name ] },
+                laboratory: { only: [ :id, :name ] }
               }
             }
           }
@@ -18,14 +18,14 @@ module Api
       end
 
       def show
-        result = LabResult.includes(lab_order: [:doctor, :laboratory, :lab_tests]).find(params[:id])
+        result = LabResult.includes(lab_order: [ :doctor, :laboratory, :lab_tests ]).find(params[:id])
         render json: result.as_json(
           include: {
             lab_order: {
               include: {
-                doctor:     { only: [:id, :name, :npi] },
-                laboratory: { only: [:id, :name] },
-                lab_tests:  { only: [:id, :name, :loinc_code] }
+                doctor:     { only: [ :id, :name, :npi ] },
+                laboratory: { only: [ :id, :name ] },
+                lab_tests:  { only: [ :id, :name, :loinc_code ] }
               }
             }
           }

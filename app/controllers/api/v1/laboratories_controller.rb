@@ -3,14 +3,14 @@ module Api
     class LaboratoriesController < BaseController
       def index
         labs = Laboratory.active.includes(:lab_tests)
-        render json: labs.as_json(include: { lab_tests: { only: [:id, :name, :loinc_code, :cpt_code, :price] } },
+        render json: labs.as_json(include: { lab_tests: { only: [ :id, :name, :loinc_code, :cpt_code, :price ] } },
                                    except: :api_key_encrypted)
       end
 
       def show
         lab = Laboratory.find(params[:id])
         render json: lab.as_json(
-          include: { lab_tests: { only: [:id, :name, :loinc_code, :cpt_code, :description, :price] } },
+          include: { lab_tests: { only: [ :id, :name, :loinc_code, :cpt_code, :description, :price ] } },
           except: :api_key_encrypted
         )
       rescue ActiveRecord::RecordNotFound

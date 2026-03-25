@@ -6,10 +6,10 @@ module Api
                          .order(created_at: :desc)
         render json: orders.as_json(
           include: {
-            doctor:     { only: [:id, :name, :npi] },
-            laboratory: { only: [:id, :name, :adapter_type] },
-            lab_tests:  { only: [:id, :name, :loinc_code] },
-            lab_result: { only: [:id, :status, :received_at] }
+            doctor:     { only: [ :id, :name, :npi ] },
+            laboratory: { only: [ :id, :name, :adapter_type ] },
+            lab_tests:  { only: [ :id, :name, :loinc_code ] },
+            lab_result: { only: [ :id, :status, :received_at ] }
           }
         )
       end
@@ -18,9 +18,9 @@ module Api
         order = LabOrder.includes(:doctor, :laboratory, :lab_tests, :lab_result).find(params[:id])
         render json: order.as_json(
           include: {
-            doctor:     { only: [:id, :name, :npi, :specialty] },
-            laboratory: { only: [:id, :name, :adapter_type, :order_format] },
-            lab_tests:  { only: [:id, :name, :loinc_code, :cpt_code] },
+            doctor:     { only: [ :id, :name, :npi, :specialty ] },
+            laboratory: { only: [ :id, :name, :adapter_type, :order_format ] },
+            lab_tests:  { only: [ :id, :name, :loinc_code, :cpt_code ] },
             lab_result: {}
           }
         )
@@ -38,7 +38,7 @@ module Api
         end
 
         if order.save
-          render json: order.as_json(include: { lab_tests: { only: [:id, :name] } }), status: :created
+          render json: order.as_json(include: { lab_tests: { only: [ :id, :name ] } }), status: :created
         else
           render_errors(order.errors.full_messages)
         end
