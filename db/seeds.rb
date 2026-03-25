@@ -33,7 +33,7 @@ end
   { laboratory: labcorp,  name: "Thyroid Stimulating Hormone",     loinc_code: "11580-8",  cpt_code: "84443", price: 40.00 },
   { laboratory: labcorp,  name: "Basic Metabolic Panel",           loinc_code: "51990-0",  cpt_code: "80048", price: 20.00 },
   { laboratory: regional, name: "Urinalysis",                      loinc_code: "24357-6",  cpt_code: "81001", price: 15.00 },
-  { laboratory: regional, name: "Complete Blood Count (CBC)",      loinc_code: "58410-2",  cpt_code: "85025", price: 20.00 },
+  { laboratory: regional, name: "Complete Blood Count (CBC)",      loinc_code: "58410-2",  cpt_code: "85025", price: 20.00 }
 ].each do |attrs|
   lab = attrs.delete(:laboratory)
   lab.lab_tests.find_or_create_by!(name: attrs[:name]) do |t|
