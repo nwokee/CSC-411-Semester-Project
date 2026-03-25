@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedLab Integration Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>MedLab Integration Portal</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="order.html">New Order</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Doctor</h2>
+      <label>Doctor ID: <input type="number" id="doctorId" value="1" /></label>
+      <button onclick="loadDoctor()">Load</button>
+      <pre id="doctorInfo"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Available Laboratories</h2>
+      <button onclick="loadLabs()">Refresh Labs</button>
+      <div id="labList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent Orders</h2>
+      <button onclick="loadOrders()">Refresh Orders</button>
+      <table id="ordersTable">
+        <thead><tr><th>ID</th><th>Patient</th><th>Lab</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadLabs();
+      loadOrders();
+    });
+
+    async function loadDoctor() {
+      const id = document.getElementById("doctorId").value;
+      const data = await API.get(`/api/v1/doctors/${id}`);
+      document.getElementById("doctorInfo").textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function loadLabs() {
+      const labs = await API.get("/api/v1/laboratories");
+      const div = document.getElementById("labList");
+      div.innerHTML = labs.map(lab =>
+        `<div class="lab-card">
+          <strong>${lab.name}</strong>
+          <span class="badge ${lab.adapter_type}">${lab.adapter_type.toUpperCase()}</span>
+          <span>${lab.lab_tests?.length ?? 0} tests available</span>
+          <a href="order.html?lab_id=${lab.id}">Order from this lab</a>
+        </div>`
+      ).join("");
+    }
+
+    async function loadOrders() {
+      const orders = await API.get("/api/v1/lab_orders");
+      const tbody = document.getElementById("ordersBody");
+      tbody.innerHTML = orders.map(o =>
+        `<tr>
+          <td>${o.id}</td>
+          <td>${o.patient_name}</td>
+          <td>${o.laboratory?.name ?? "-"}</td>
+          <td><span class="status ${o.status}">${o.status}</span></td>
+          <td>${new Date(o.created_at).toLocaleDateString()}</td>
+          <td>
+            ${o.status === "draft" ? `<button onclick="transmitOrder(${o.id})">Transmit</button>` : ""}
+            ${o.lab_result ? `<a href="results.html?order_id=${o.id}">View Results</a>` : ""}
+          </td>
+        </tr>`
+      ).join("");
+    }
+
+    async function transmitOrder(id) {
+      const res = await API.post(`/api/v1/lab_orders/${id}/transmit`, {});
+      alert(res.message || res.error);
+      loadOrders();
+    }
+  </script>
+</body>
+</html>

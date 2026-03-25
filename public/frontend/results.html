@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Results</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>MedLab Integration Portal</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="order.html">New Order</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Lab Results</h2>
+      <div id="resultsList"></div>
+    </section>
+
+    <section class="card" id="detailCard" style="display:none">
+      <h2>Result Detail</h2>
+      <div id="resultDetail"></div>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const params = new URLSearchParams(location.search);
+      await loadResults();
+      if (params.get("order_id")) showOrderResult(params.get("order_id"));
+    });
+
+    async function loadResults() {
+      const results = await API.get("/api/v1/lab_results");
+      const div = document.getElementById("resultsList");
+      if (!results.length) {
+        div.innerHTML = "<p>No results yet.</p>";
+        return;
+      }
+      div.innerHTML = `<table>
+        <thead><tr><th>Result ID</th><th>Patient</th><th>Lab</th><th>Status</th><th>Received</th><th></th></tr></thead>
+        <tbody>
+          ${results.map(r => `<tr>
+            <td>${r.id}</td>
+            <td>${r.lab_order?.patient_name ?? "-"}</td>
+            <td>${r.lab_order?.laboratory?.name ?? "-"}</td>
+            <td><span class="status ${r.status}">${r.status}</span></td>
+            <td>${r.received_at ? new Date(r.received_at).toLocaleString() : "—"}</td>
+            <td><button onclick="showDetail(${r.id})">View</button></td>
+          </tr>`).join("")}
+        </tbody>
+      </table>`;
+    }
+
+    async function showDetail(id) {
+      const result = await API.get(`/api/v1/lab_results/${id}`);
+      const card = document.getElementById("detailCard");
+      const div  = document.getElementById("resultDetail");
+      card.style.display = "block";
+      div.innerHTML = `
+        <p><strong>Patient:</strong> ${result.lab_order?.patient_name}</p>
+        <p><strong>Lab:</strong> ${result.lab_order?.laboratory?.name}</p>
+        <p><strong>Doctor:</strong> ${result.lab_order?.doctor?.name} (NPI: ${result.lab_order?.doctor?.npi})</p>
+        <p><strong>Tests ordered:</strong> ${result.lab_order?.lab_tests?.map(t => t.name).join(", ")}</p>
+        <p><strong>Status:</strong> <span class="status ${result.status}">${result.status}</span></p>
+        <p><strong>Received:</strong> ${result.received_at ? new Date(result.received_at).toLocaleString() : "—"}</p>
+        <h3>Result Data</h3>
+        <pre>${JSON.stringify(result.result_data, null, 2)}</pre>
+      `;
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function showOrderResult(orderId) {
+      const results = await API.get("/api/v1/lab_results");
+      const match = results.find(r => r.lab_order?.id == orderId);
+      if (match) showDetail(match.id);
+    }
+  </script>
+</body>
+</html>
