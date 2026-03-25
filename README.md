@@ -2,6 +2,12 @@
 
 Ruby on Rails 8.1 API + HTML5/JS frontend for medical lab order integration. Allows doctors to select laboratories, send lab test orders, and receive lab results.
 
+
+## Contributors
+All the code was generated via prompts with Anthropic's Claude Code and Anysphere's Cursor AI. 
+
+Prompt Engineering: Ebube Nwoke and Towah Neese
+
 ## Architecture
 
 ```
