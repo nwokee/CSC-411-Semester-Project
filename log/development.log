@@ -1,0 +1,160 @@
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (104.4ms)[0m  [1m[35mCREATE DATABASE "csc_411_semester_project_development" ENCODING = 'unicode' /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (155.6ms)[0m  [1m[35mCREATE DATABASE "csc_411_semester_project_development" ENCODING = 'unicode' /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (48.1ms)[0m  [1m[35mCREATE DATABASE "csc_411_semester_project_test" ENCODING = 'unicode' /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-25 18:15:51.585544', '2026-03-25 18:15:51.585548') RETURNING "key" /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateDoctors (20260324000001)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE TABLE "doctors" ("id" bigserial primary key, "name" character varying NOT NULL, "npi" character varying NOT NULL, "email" character varying NOT NULL, "specialty" character varying, "password_digest" character varying NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_doctors_on_npi" ON "doctors" ("npi") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_doctors_on_email" ON "doctors" ("email") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000001') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLaboratories (20260324000002)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE TABLE "laboratories" ("id" bigserial primary key, "name" character varying NOT NULL, "adapter_type" character varying DEFAULT 'rest' NOT NULL, "endpoint_url" character varying, "order_format" character varying DEFAULT 'json' NOT NULL, "result_format" character varying DEFAULT 'json' NOT NULL, "api_key_encrypted" text, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000002') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabTests (20260324000003)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE TABLE "lab_tests" ("id" bigserial primary key, "laboratory_id" bigint NOT NULL, "name" character varying NOT NULL, "loinc_code" character varying, "cpt_code" character varying, "description" text, "price" decimal(8,2), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_4105650c90"
+FOREIGN KEY ("laboratory_id")
+  REFERENCES "laboratories" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_lab_tests_on_laboratory_id" ON "lab_tests" ("laboratory_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000003') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabOrders (20260324000004)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mCREATE TABLE "lab_orders" ("id" bigserial primary key, "doctor_id" bigint NOT NULL, "laboratory_id" bigint NOT NULL, "patient_name" character varying NOT NULL, "patient_dob" date NOT NULL, "patient_id" character varying, "patient_insurance_id" character varying, "status" character varying DEFAULT 'draft' NOT NULL, "external_order_id" character varying, "clinical_notes" text, "priority" character varying DEFAULT 'routine', "submitted_at" timestamp(6), "resulted_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_9a99ff09a6"
+FOREIGN KEY ("doctor_id")
+  REFERENCES "doctors" ("id")
+, CONSTRAINT "fk_rails_3689bb13cc"
+FOREIGN KEY ("laboratory_id")
+  REFERENCES "laboratories" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_doctor_id" ON "lab_orders" ("doctor_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_laboratory_id" ON "lab_orders" ("laboratory_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_status" ON "lab_orders" ("status") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_external_order_id" ON "lab_orders" ("external_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000004') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabOrderTests (20260324000005)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mCREATE TABLE "lab_order_tests" ("id" bigserial primary key, "lab_order_id" bigint NOT NULL, "lab_test_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_a82484008d"
+FOREIGN KEY ("lab_order_id")
+  REFERENCES "lab_orders" ("id")
+, CONSTRAINT "fk_rails_d0a784f4d8"
+FOREIGN KEY ("lab_test_id")
+  REFERENCES "lab_tests" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE INDEX "index_lab_order_tests_on_lab_order_id" ON "lab_order_tests" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_lab_order_tests_on_lab_test_id" ON "lab_order_tests" ("lab_test_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_lab_order_tests_on_lab_order_id_and_lab_test_id" ON "lab_order_tests" ("lab_order_id", "lab_test_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000005') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabResults (20260324000006)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE TABLE "lab_results" ("id" bigserial primary key, "lab_order_id" bigint NOT NULL, "result_data" jsonb DEFAULT '{}' NOT NULL, "status" character varying DEFAULT 'preliminary' NOT NULL, "raw_format" character varying, "raw_payload" text, "received_at" timestamp(6), "verified_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_752ff63cd2"
+FOREIGN KEY ("lab_order_id")
+  REFERENCES "lab_orders" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_results_on_lab_order_id" ON "lab_results" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE INDEX "index_lab_results_on_lab_order_id" ON "lab_results" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (40.6ms)[0m  [1m[35mDROP DATABASE IF EXISTS "csc_411_semester_project_development" /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (18.7ms)[0m  [1m[35mDROP DATABASE IF EXISTS "csc_411_semester_project_test" /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (40.2ms)[0m  [1m[35mCREATE DATABASE "csc_411_semester_project_development" ENCODING = 'unicode' /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (30.8ms)[0m  [1m[35mCREATE DATABASE "csc_411_semester_project_test" ENCODING = 'unicode' /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-03-25 18:16:10.879492', '2026-03-25 18:16:10.879493') RETURNING "key" /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateDoctors (20260324000001)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mCREATE TABLE "doctors" ("id" bigserial primary key, "name" character varying NOT NULL, "npi" character varying NOT NULL, "email" character varying NOT NULL, "specialty" character varying, "password_digest" character varying NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_doctors_on_npi" ON "doctors" ("npi") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_doctors_on_email" ON "doctors" ("email") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000001') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLaboratories (20260324000002)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "laboratories" ("id" bigserial primary key, "name" character varying NOT NULL, "adapter_type" character varying DEFAULT 'rest' NOT NULL, "endpoint_url" character varying, "order_format" character varying DEFAULT 'json' NOT NULL, "result_format" character varying DEFAULT 'json' NOT NULL, "api_key_encrypted" text, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000002') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabTests (20260324000003)
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE TABLE "lab_tests" ("id" bigserial primary key, "laboratory_id" bigint NOT NULL, "name" character varying NOT NULL, "loinc_code" character varying, "cpt_code" character varying, "description" text, "price" decimal(8,2), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_4105650c90"
+FOREIGN KEY ("laboratory_id")
+  REFERENCES "laboratories" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_tests_on_laboratory_id" ON "lab_tests" ("laboratory_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000003') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabOrders (20260324000004)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "lab_orders" ("id" bigserial primary key, "doctor_id" bigint NOT NULL, "laboratory_id" bigint NOT NULL, "patient_name" character varying NOT NULL, "patient_dob" date NOT NULL, "patient_id" character varying, "patient_insurance_id" character varying, "status" character varying DEFAULT 'draft' NOT NULL, "external_order_id" character varying, "clinical_notes" text, "priority" character varying DEFAULT 'routine', "submitted_at" timestamp(6), "resulted_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_9a99ff09a6"
+FOREIGN KEY ("doctor_id")
+  REFERENCES "doctors" ("id")
+, CONSTRAINT "fk_rails_3689bb13cc"
+FOREIGN KEY ("laboratory_id")
+  REFERENCES "laboratories" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_doctor_id" ON "lab_orders" ("doctor_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_laboratory_id" ON "lab_orders" ("laboratory_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_status" ON "lab_orders" ("status") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_orders_on_external_order_id" ON "lab_orders" ("external_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000004') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabOrderTests (20260324000005)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE TABLE "lab_order_tests" ("id" bigserial primary key, "lab_order_id" bigint NOT NULL, "lab_test_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_a82484008d"
+FOREIGN KEY ("lab_order_id")
+  REFERENCES "lab_orders" ("id")
+, CONSTRAINT "fk_rails_d0a784f4d8"
+FOREIGN KEY ("lab_test_id")
+  REFERENCES "lab_tests" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_order_tests_on_lab_order_id" ON "lab_order_tests" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_order_tests_on_lab_test_id" ON "lab_order_tests" ("lab_test_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_lab_order_tests_on_lab_order_id_and_lab_test_id" ON "lab_order_tests" ("lab_order_id", "lab_test_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000005') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateLabResults (20260324000006)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE TABLE "lab_results" ("id" bigserial primary key, "lab_order_id" bigint NOT NULL, "result_data" jsonb DEFAULT '{}' NOT NULL, "status" character varying DEFAULT 'preliminary' NOT NULL, "raw_format" character varying, "raw_payload" text, "received_at" timestamp(6), "verified_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_752ff63cd2"
+FOREIGN KEY ("lab_order_id")
+  REFERENCES "lab_orders" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_results_on_lab_order_id" ON "lab_results" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_lab_results_on_result_data" ON "lab_results" USING gin ("result_data") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260324000006') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
