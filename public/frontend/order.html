@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Lab Order</title>
+  <title>New Lab Order – MedLab</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,16 +13,40 @@
       <a href="index.html">Dashboard</a>
       <a href="order.html">New Order</a>
       <a href="results.html">Results</a>
+      <button onclick="logout()" style="margin-left:auto; font-size:0.8rem;">Logout</button>
     </nav>
   </header>
 
   <main>
+    <!-- US7: Patient Search & Identity Verification -->
+    <section class="card" id="patientSearchCard">
+      <h2>Step 1 – Find or Enter Patient</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+        <label style="flex:1;">Name
+          <input type="text" id="ptSearchName" placeholder="Last name…" />
+        </label>
+        <label>Date of Birth
+          <input type="date" id="ptSearchDob" />
+        </label>
+        <label>MRN
+          <input type="text" id="ptSearchMrn" placeholder="MRN…" />
+        </label>
+        <button onclick="searchPatient()">Search</button>
+      </div>
+      <div id="patientResults" style="margin-top:8px;"></div>
+      <div id="patientConfirm" style="display:none;" class="patient-confirm-box">
+        <strong>Selected Patient</strong>
+        <div id="patientConfirmDetail"></div>
+        <button onclick="clearPatient()" style="font-size:0.8rem; margin-top:4px;">Change Patient</button>
+      </div>
+    </section>
+
+    <!-- US2: Order form -->
     <section class="card">
-      <h2>Create Lab Order</h2>
+      <h2>Step 2 – Create Lab Order</h2>
       <form id="orderForm">
         <fieldset>
-          <legend>Doctor &amp; Laboratory</legend>
-          <label>Doctor ID: <input type="number" name="doctor_id" id="doctorId" value="1" required /></label>
+          <legend>Laboratory &amp; Priority</legend>
           <label>Laboratory:
             <select name="laboratory_id" id="laboratorySelect" required>
               <option value="">-- Select Laboratory --</option>
@@ -39,36 +63,59 @@
 
         <fieldset>
           <legend>Patient Information</legend>
-          <label>Patient Name: <input type="text" name="patient_name" required /></label>
-          <label>Date of Birth: <input type="date" name="patient_dob" required /></label>
-          <label>Patient MRN: <input type="text" name="patient_id" /></label>
-          <label>Insurance ID: <input type="text" name="patient_insurance_id" /></label>
+          <label>Patient Name <span style="color:#c0392b">*</span>
+            <input type="text" name="patient_name" id="ptName" required />
+          </label>
+          <label>Date of Birth <span style="color:#c0392b">*</span>
+            <input type="date" name="patient_dob" id="ptDob" required />
+          </label>
+          <label>MRN
+            <input type="text" name="patient_id" id="ptMrn" />
+          </label>
+          <label>Insurance ID
+            <input type="text" name="patient_insurance_id" id="ptInsurance" />
+          </label>
         </fieldset>
 
+        <!-- US2: LOINC-based test selection -->
         <fieldset>
-          <legend>Tests to Order</legend>
+          <legend>Tests to Order (LOINC required)</legend>
           <div id="testList"><em>Select a laboratory first</em></div>
         </fieldset>
 
         <fieldset>
           <legend>Clinical Notes</legend>
-          <textarea name="clinical_notes" rows="3" placeholder="Optional clinical context..."></textarea>
+          <textarea name="clinical_notes" rows="3" placeholder="Optional clinical context…"></textarea>
         </fieldset>
 
-        <button type="submit">Create Order</button>
-        <button type="button" id="transmitBtn" style="display:none">Create &amp; Transmit</button>
+        <input type="hidden" name="doctor_id" id="doctorId" />
+
+        <button type="submit">Create Draft</button>
+        <button type="button" id="transmitBtn" onclick="submitOrder(true)">Create &amp; Transmit</button>
       </form>
-      <pre id="result"></pre>
+      <div id="result" style="margin-top:12px;"></div>
     </section>
   </main>
 
   <script src="api.js"></script>
   <script>
+    API.requireAuth();
+
     let selectedTests = new Set();
+    let patientData   = null;
+
+    function logout() {
+      localStorage.removeItem("medlab_token");
+      localStorage.removeItem("medlab_doctor");
+      window.location.href = "login.html";
+    }
 
     document.addEventListener("DOMContentLoaded", async () => {
+      const doc = API.currentDoctor();
+      if (doc) document.getElementById("doctorId").value = doc.id;
+
       const labs = await API.get("/api/v1/laboratories");
-      const sel = document.getElementById("laboratorySelect");
+      const sel  = document.getElementById("laboratorySelect");
       labs.forEach(lab => {
         const opt = document.createElement("option");
         opt.value = lab.id;
@@ -76,7 +123,6 @@
         sel.appendChild(opt);
       });
 
-      // Pre-select lab from query param
       const params = new URLSearchParams(location.search);
       if (params.get("lab_id")) {
         sel.value = params.get("lab_id");
@@ -86,19 +132,94 @@
       sel.addEventListener("change", () => loadTests(sel.value));
     });
 
+    // US7: Search existing orders for matching patient data
+    async function searchPatient() {
+      const name = document.getElementById("ptSearchName").value.trim();
+      const dob  = document.getElementById("ptSearchDob").value;
+      const mrn  = document.getElementById("ptSearchMrn").value.trim();
+
+      if (!name && !dob && !mrn) {
+        document.getElementById("patientResults").innerHTML = "<p style='color:#c0392b;'>Enter at least one search field.</p>";
+        return;
+      }
+
+      let qs = "";
+      if (mrn) {
+        const orders = await API.get(`/api/v1/lab_orders?patient_id=${encodeURIComponent(mrn)}`);
+        renderPatientResults(orders, "mrn");
+      } else {
+        const all = await API.get("/api/v1/lab_orders");
+        const filtered = (all || []).filter(o => {
+          const nameMatch = name ? o.patient_name.toLowerCase().includes(name.toLowerCase()) : true;
+          const dobMatch  = dob  ? o.patient_dob === dob : true;
+          return nameMatch && dobMatch;
+        });
+        renderPatientResults(filtered, "search");
+      }
+    }
+
+    function renderPatientResults(orders, mode) {
+      const div = document.getElementById("patientResults");
+      // Deduplicate by patient_id (MRN) or patient_name+patient_dob
+      const seen = new Set();
+      const unique = (orders || []).filter(o => {
+        const key = o.patient_id || `${o.patient_name}|${o.patient_dob}`;
+        if (seen.has(key)) return false;
+        seen.add(key); return true;
+      });
+
+      if (unique.length === 0) {
+        div.innerHTML = "<p>No existing patients found. Fill in the fields below manually.</p>";
+        return;
+      }
+
+      div.innerHTML = "<p>Select a patient to pre-fill the form:</p>" +
+        unique.map(o => `
+          <div class="patient-result-row" onclick="selectPatient('${o.patient_name}','${o.patient_dob}','${o.patient_id || ""}','${o.patient_insurance_id || ""}')">
+            <strong>${o.patient_name}</strong>
+            <span>DOB: ${o.patient_dob}</span>
+            ${o.patient_id ? `<span>MRN: ${o.patient_id}</span>` : ""}
+          </div>`
+        ).join("");
+    }
+
+    // US7: Confirm selected patient identity, pre-fill form
+    function selectPatient(name, dob, mrn, insurance) {
+      patientData = { name, dob, mrn, insurance };
+      document.getElementById("ptName").value      = name;
+      document.getElementById("ptDob").value       = dob;
+      document.getElementById("ptMrn").value       = mrn;
+      document.getElementById("ptInsurance").value = insurance;
+
+      document.getElementById("patientResults").innerHTML = "";
+      const box    = document.getElementById("patientConfirm");
+      const detail = document.getElementById("patientConfirmDetail");
+      detail.innerHTML = `<strong>${name}</strong> | DOB: ${dob}${mrn ? " | MRN: " + mrn : ""}`;
+      box.style.display = "block";
+    }
+
+    function clearPatient() {
+      patientData = null;
+      document.getElementById("patientConfirm").style.display = "none";
+      ["ptName","ptDob","ptMrn","ptInsurance"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    // US2: Load tests with LOINC codes shown
     async function loadTests(labId) {
       if (!labId) return;
       selectedTests.clear();
       const tests = await API.get(`/api/v1/lab_tests?laboratory_id=${labId}`);
-      const div = document.getElementById("testList");
-      div.innerHTML = tests.map(t =>
-        `<label class="test-item">
-          <input type="checkbox" value="${t.id}" onchange="toggleTest(${t.id})" />
-          ${t.name}
-          ${t.loinc_code ? `<small>LOINC: ${t.loinc_code}</small>` : ""}
-          ${t.price ? `<small>$${t.price}</small>` : ""}
-        </label>`
-      ).join("");
+      const div   = document.getElementById("testList");
+      div.innerHTML = tests.map(t => {
+        const loincBadge = t.loinc_code
+          ? `<small class="loinc-badge">LOINC: ${t.loinc_code}</small>`
+          : `<small style="color:#c0392b;">⚠ No LOINC code</small>`;
+        return `<label class="test-item">
+          <input type="checkbox" value="${t.id}" ${!t.loinc_code ? "disabled title='Cannot order: missing LOINC code'" : ""} onchange="toggleTest(${t.id})" />
+          ${t.name} ${loincBadge}
+          ${t.price ? `<small>$${parseFloat(t.price).toFixed(2)}</small>` : ""}
+        </label>`;
+      }).join("");
     }
 
     function toggleTest(id) {
@@ -110,28 +231,41 @@
       await submitOrder(false);
     });
 
-    document.getElementById("transmitBtn").addEventListener("click", async () => {
-      await submitOrder(true);
-    });
-
     async function submitOrder(andTransmit) {
+      if (selectedTests.size === 0) {
+        document.getElementById("result").innerHTML = `<p style="color:#c0392b;">Select at least one test with a valid LOINC code.</p>`;
+        return;
+      }
+
       const form = document.getElementById("orderForm");
       const data = Object.fromEntries(new FormData(form));
       data.test_ids = Array.from(selectedTests);
 
       const order = await API.post("/api/v1/lab_orders", { lab_order: data });
       if (order.errors) {
-        document.getElementById("result").textContent = JSON.stringify(order.errors, null, 2);
+        document.getElementById("result").innerHTML = `<p style="color:#c0392b;">${order.errors.join("<br>")}</p>`;
+        return;
+      }
+      if (order.error) {
+        document.getElementById("result").innerHTML = `<p style="color:#c0392b;">${order.error}</p>`;
         return;
       }
 
       if (andTransmit) {
+        document.getElementById("result").innerHTML = `<p>Transmitting order #${order.id}…</p>`;
         const tx = await API.post(`/api/v1/lab_orders/${order.id}/transmit`, {});
-        document.getElementById("result").textContent = tx.message || JSON.stringify(tx, null, 2);
+        document.getElementById("result").innerHTML = `<p>${tx.message || JSON.stringify(tx)}</p>`;
       } else {
-        document.getElementById("result").textContent = `Order #${order.id} created. Status: ${order.status}`;
-        document.getElementById("transmitBtn").style.display = "inline";
+        document.getElementById("result").innerHTML =
+          `<p>Order <strong>#${order.id}</strong> created in <em>${order.status}</em> status.</p>
+           <button onclick="transmitExisting(${order.id})">Transmit Now</button>`;
       }
+    }
+
+    async function transmitExisting(id) {
+      document.getElementById("result").innerHTML = `<p>Transmitting…</p>`;
+      const tx = await API.post(`/api/v1/lab_orders/${id}/transmit`, {});
+      document.getElementById("result").innerHTML = `<p>${tx.message || tx.error}</p>`;
     }
   </script>
 </body>

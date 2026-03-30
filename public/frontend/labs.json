@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Quest Diagnostics",
+    "adapter_type": "rest",
+    "active": true,
+    "lab_tests": [
+      { "id": 1, "name": "Complete Blood Count (CBC)",    "loinc_code": "58410-2" },
+      { "id": 2, "name": "Comprehensive Metabolic Panel", "loinc_code": "24323-8" },
+      { "id": 3, "name": "Lipid Panel",                   "loinc_code": "57698-3" },
+      { "id": 4, "name": "Hemoglobin A1C",                "loinc_code": "59261-8" }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "LabCorp",
+    "adapter_type": "rest",
+    "active": true,
+    "lab_tests": [
+      { "id": 5, "name": "Complete Blood Count (CBC)",  "loinc_code": "58410-2" },
+      { "id": 6, "name": "Thyroid Stimulating Hormone", "loinc_code": "11580-8" },
+      { "id": 7, "name": "Basic Metabolic Panel",       "loinc_code": "51990-0" }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Regional Hospital Lab",
+    "adapter_type": "file",
+    "active": true,
+    "lab_tests": [
+      { "id": 8, "name": "Urinalysis",                  "loinc_code": "24357-6" },
+      { "id": 9, "name": "Complete Blood Count (CBC)",  "loinc_code": "58410-2" }
+    ]
+  }
+]

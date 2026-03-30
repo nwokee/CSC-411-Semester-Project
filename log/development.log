@@ -158,3 +158,1314 @@ FOREIGN KEY ("lab_order_id")
   [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
   [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
   [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (1.9ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Quest Diagnostics' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.8ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('Quest Diagnostics', 'rest', 'https://api.questdiagnostics.com/v1', 'json', 'json', NULL, TRUE, '2026-03-26 19:03:43.423912', '2026-03-26 19:03:43.423912') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.1ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'LabCorp' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.6ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('LabCorp', 'rest', 'https://api.labcorp.com/v1', 'json', 'json', NULL, TRUE, '2026-03-26 19:03:43.426695', '2026-03-26 19:03:43.426695') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.1ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Regional Hospital Lab' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.5ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('Regional Hospital Lab', 'file', NULL, 'hl7', 'hl7', NULL, TRUE, '2026-03-26 19:03:43.428564', '2026-03-26 19:03:43.428564') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (1.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (2.0ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (1, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 25.0, '2026-03-26 19:03:43.443486', '2026-03-26 19:03:43.443486') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Comprehensive Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (1, 'Comprehensive Metabolic Panel', '24323-8', '80053', NULL, 35.0, '2026-03-26 19:03:43.447064', '2026-03-26 19:03:43.447064') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Lipid Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.5ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (1, 'Lipid Panel', '57698-3', '80061', NULL, 30.0, '2026-03-26 19:03:43.448963', '2026-03-26 19:03:43.448963') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Hemoglobin A1C' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (1, 'Hemoglobin A1C', '59261-8', '83036', NULL, 28.0, '2026-03-26 19:03:43.450745', '2026-03-26 19:03:43.450745') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (2, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 22.0, '2026-03-26 19:03:43.461764', '2026-03-26 19:03:43.461764') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Thyroid Stimulating Hormone' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (2, 'Thyroid Stimulating Hormone', '11580-8', '84443', NULL, 40.0, '2026-03-26 19:03:43.464010', '2026-03-26 19:03:43.464010') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Basic Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (2, 'Basic Metabolic Panel', '51990-0', '80048', NULL, 20.0, '2026-03-26 19:03:43.465917', '2026-03-26 19:03:43.465917') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Urinalysis' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.9ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (3, 'Urinalysis', '24357-6', '81001', NULL, 15.0, '2026-03-26 19:03:43.468673', '2026-03-26 19:03:43.468673') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.6ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (3, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 20.0, '2026-03-26 19:03:43.471615', '2026-03-26 19:03:43.471615') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (1.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."email" = 'jane.smith@example.com' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Create (0.4ms)[0m  [1m[32mINSERT INTO "doctors" ("name", "npi", "email", "specialty", "password_digest", "created_at", "updated_at") VALUES ('Dr. Jane Smith', '1234567890', 'jane.smith@example.com', 'Internal Medicine', '$2a$12$MhjbpzoO14GTecJ.IT3F4.TUrJTs.McuNaf4YoAhw3f0DY7w2PGpK', '2026-03-26 19:03:43.655369', '2026-03-26 19:03:43.655369') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Count (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "doctors" /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:11:58 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:11:58 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  
+ActionController::RoutingError (No route matches [GET] "/api/v1/laboratories"):
+  
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (2.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 22ms (Views: 0.1ms | ActiveRecord: 7.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/doctors/1" for ::1 at 2026-03-26 14:12:04 -0500
+Processing by Api::V1::DoctorsController#show as JSON
+  Parameters: {"id" => "1"}
+  [1m[36mDoctor Load (0.7ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='show',application='Csc411SemesterProject',controller='doctors'*/[0m
+  ↳ app/controllers/api/v1/doctors_controller.rb:10:in 'Api::V1::DoctorsController#show'
+Completed 200 OK in 19ms (Views: 0.2ms | ActiveRecord: 4.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:12:15 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (0.7ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (1.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 38ms (Views: 0.2ms | ActiveRecord: 6.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:12:19 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (0.6ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:12:20 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (0.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 35ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 32.3ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:12:28 -0500
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:12:28 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLabOrder Load (0.3ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.7ms)
+
+
+  [1m[36mLaboratory Load (9.7ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 14ms (Views: 0.1ms | ActiveRecord: 15.3ms (2 queries, 0 cached) | GC: 1.3ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:12:31 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_tests?laboratory_id=3" for ::1 at 2026-03-26 14:12:39 -0500
+Processing by Api::V1::LabTestsController#index as JSON
+  Parameters: {"laboratory_id" => "3"}
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_tests'*/[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_tests'*/[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+  [1m[36mCACHE Laboratory Load (0.0ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.8ms (3 queries, 1 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/lab_orders" for ::1 at 2026-03-26 14:13:39 -0500
+Processing by Api::V1::LabOrdersController#create as JSON
+  Parameters: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "routine", "patient_name" => "Evan Mobley", "patient_dob" => "2001-06-18", "patient_id" => "048904823", "patient_insurance_id" => "88484832019", "clinical_notes" => "", "test_ids" => [9, 8]}}
+[31mUnpermitted parameter: :test_ids. Context: { controller: Api::V1::LabOrdersController, action: create, request: #<ActionDispatch::Request:0x00000001279ea7a0>, params: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "routine", "patient_name" => "Evan Mobley", "patient_dob" => "2001-06-18", "patient_id" => "048904823", "patient_insurance_id" => "88484832019", "clinical_notes" => "", "test_ids" => [9, 8]}, "controller" => "api/v1/lab_orders", "action" => "create"} }[0m
+  [1m[36mLabTest Load (0.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (9, 8) AND "lab_tests"."laboratory_id" = 3 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:37:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mDoctor Load (1.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrder Create (3.2ms)[0m  [1m[32mINSERT INTO "lab_orders" ("doctor_id", "laboratory_id", "patient_name", "patient_dob", "patient_id", "patient_insurance_id", "status", "external_order_id", "clinical_notes", "priority", "submitted_at", "resulted_at", "created_at", "updated_at") VALUES (1, 3, 'Evan Mobley', '2001-06-18', '048904823', '88484832019', 'draft', NULL, '', 'routine', NULL, NULL, '2026-03-26 19:13:40.020514', '2026-03-26 19:13:40.020514') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (2.2ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (1, 8, '2026-03-26 19:13:40.025300', '2026-03-26 19:13:40.025300') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (0.3ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (1, 9, '2026-03-26 19:13:40.028398', '2026-03-26 19:13:40.028398') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+Completed 201 Created in 47ms (Views: 0.1ms | ActiveRecord: 10.8ms (6 queries, 0 cached) | GC: 1.8ms)
+
+
+Started POST "/api/v1/lab_orders" for ::1 at 2026-03-26 14:13:42 -0500
+Processing by Api::V1::LabOrdersController#create as JSON
+  Parameters: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "routine", "patient_name" => "Evan Mobley", "patient_dob" => "2001-06-18", "patient_id" => "048904823", "patient_insurance_id" => "88484832019", "clinical_notes" => "", "test_ids" => [9, 8]}}
+[31mUnpermitted parameter: :test_ids. Context: { controller: Api::V1::LabOrdersController, action: create, request: #<ActionDispatch::Request:0x000000012636b380>, params: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "routine", "patient_name" => "Evan Mobley", "patient_dob" => "2001-06-18", "patient_id" => "048904823", "patient_insurance_id" => "88484832019", "clinical_notes" => "", "test_ids" => [9, 8]}, "controller" => "api/v1/lab_orders", "action" => "create"} }[0m
+  [1m[36mLabTest Load (0.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (9, 8) AND "lab_tests"."laboratory_id" = 3 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:37:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mDoctor Load (1.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrder Create (0.4ms)[0m  [1m[32mINSERT INTO "lab_orders" ("doctor_id", "laboratory_id", "patient_name", "patient_dob", "patient_id", "patient_insurance_id", "status", "external_order_id", "clinical_notes", "priority", "submitted_at", "resulted_at", "created_at", "updated_at") VALUES (1, 3, 'Evan Mobley', '2001-06-18', '048904823', '88484832019', 'draft', NULL, '', 'routine', NULL, NULL, '2026-03-26 19:13:42.660016', '2026-03-26 19:13:42.660016') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (0.5ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (2, 8, '2026-03-26 19:13:42.662955', '2026-03-26 19:13:42.662955') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (0.3ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (2, 9, '2026-03-26 19:13:42.667355', '2026-03-26 19:13:42.667355') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+Completed 201 Created in 22ms (Views: 0.2ms | ActiveRecord: 5.1ms (6 queries, 0 cached) | GC: 2.6ms)
+
+
+Started POST "/api/v1/lab_orders/2/transmit" for ::1 at 2026-03-26 14:13:42 -0500
+Processing by Api::V1::LabOrdersController#transmit as JSON
+  Parameters: {"id" => "2", "lab_order" => {}}
+  [1m[36mLabOrder Load (0.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 2 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:48:in 'Api::V1::LabOrdersController#transmit'
+  [1m[36mLabTest Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 2 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:9:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:11:in 'Labs::OrderTransmissionService#call'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:36:in 'Labs::BaseAdapter#build_order_payload'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 2 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:40:in 'Enumerable#map'
+[FileAdapter] Wrote order to /Users/enwoke/Desktop/Github/CSC-411-Semester-Project/storage/lab_outbox/3/order_2_1774552422.hl7
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Update (1.3ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'submitted', "external_order_id" = 'order_2_1774552422.hl7', "submitted_at" = '2026-03-26 19:13:42.702619', "updated_at" = '2026-03-26 19:13:42.703127' WHERE "lab_orders"."id" = 2 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Load (0.2ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 2 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:52:in 'Api::V1::LabOrdersController#transmit'
+Completed 200 OK in 26ms (Views: 0.1ms | ActiveRecord: 4.2ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:13:47 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:13:47 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLabOrder Load (0.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (2.8ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (0.7ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.7ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLaboratory Load (0.6ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 9ms (Views: 0.1ms | ActiveRecord: 3.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (1.7ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 37ms (Views: 0.1ms | ActiveRecord: 5.7ms (6 queries, 0 cached) | GC: 11.2ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:13:49 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (0.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/api/v1/doctors/1" for ::1 at 2026-03-26 14:13:52 -0500
+Processing by Api::V1::DoctorsController#show as JSON
+  Parameters: {"id" => "1"}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='show',application='Csc411SemesterProject',controller='doctors'*/[0m
+  ↳ app/controllers/api/v1/doctors_controller.rb:10:in 'Api::V1::DoctorsController#show'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:13:56 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (0.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (0.1ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 13ms (Views: 0.2ms | ActiveRecord: 1.6ms (6 queries, 0 cached) | GC: 0.9ms)
+
+
+Started POST "/api/v1/lab_orders/1/transmit" for ::1 at 2026-03-26 14:13:58 -0500
+Processing by Api::V1::LabOrdersController#transmit as JSON
+  Parameters: {"id" => "1", "lab_order" => {}}
+  [1m[36mLabOrder Load (0.5ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:48:in 'Api::V1::LabOrdersController#transmit'
+  [1m[36mLabTest Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:9:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:11:in 'Labs::OrderTransmissionService#call'
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:36:in 'Labs::BaseAdapter#build_order_payload'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:40:in 'Enumerable#map'
+[FileAdapter] Wrote order to /Users/enwoke/Desktop/Github/CSC-411-Semester-Project/storage/lab_outbox/3/order_1_1774552438.hl7
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Update (1.5ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'submitted', "external_order_id" = 'order_1_1774552438.hl7', "submitted_at" = '2026-03-26 19:13:58.874503', "updated_at" = '2026-03-26 19:13:58.875207' WHERE "lab_orders"."id" = 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Load (0.2ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:52:in 'Api::V1::LabOrdersController#transmit'
+Completed 200 OK in 17ms (Views: 0.1ms | ActiveRecord: 3.6ms (7 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:14:00 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (0.6ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (0.5ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 15ms (Views: 0.2ms | ActiveRecord: 2.4ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_results" for ::1 at 2026-03-26 14:14:07 -0500
+Processing by Api::V1::LabResultsController#index as JSON
+  [1m[36mLabResult Load (0.5ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" ORDER BY "lab_results"."received_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/lab_results_controller.rb:7:in 'Api::V1::LabResultsController#index'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-26 14:14:10 -0500
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-26 14:14:10 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (1.0ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+Processing by Api::V1::LabOrdersController#index as JSON
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (1.0ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 9ms (Views: 0.1ms | ActiveRecord: 1.3ms (2 queries, 0 cached) | GC: 0.2ms)
+
+
+  [1m[36mDoctor Load (1.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.7ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (0.9ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 13ms (Views: 0.0ms | ActiveRecord: 4.1ms (6 queries, 0 cached) | GC: 0.3ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (2.1ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Quest Diagnostics' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.1ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'LabCorp' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.1ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Regional Hospital Lab' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Comprehensive Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Lipid Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Hemoglobin A1C' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Thyroid Stimulating Hormone' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Basic Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Urinalysis' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (0.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "doctors" /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-27 13:15:30 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-27 13:15:30 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  
+ActionController::RoutingError (No route matches [GET] "/api/v1/lab_orders"):
+  
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 33ms (Views: 0.1ms | ActiveRecord: 12.3ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-27 13:15:33 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (1.8ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mDoctor Load (0.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (1.2ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (1.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 51ms (Views: 0.1ms | ActiveRecord: 12.5ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/doctors/1" for ::1 at 2026-03-27 13:15:39 -0500
+Processing by Api::V1::DoctorsController#show as JSON
+  Parameters: {"id" => "1"}
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='show',application='Csc411SemesterProject',controller='doctors'*/[0m
+  ↳ app/controllers/api/v1/doctors_controller.rb:10:in 'Api::V1::DoctorsController#show'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/doctors/2" for ::1 at 2026-03-27 13:15:46 -0500
+Processing by Api::V1::DoctorsController#show as JSON
+  Parameters: {"id" => "2"}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 2 LIMIT 1 /*action='show',application='Csc411SemesterProject',controller='doctors'*/[0m
+  ↳ app/controllers/api/v1/doctors_controller.rb:10:in 'Api::V1::DoctorsController#show'
+Completed 404 Not Found in 2ms (Views: 0.2ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/doctors/1" for ::1 at 2026-03-27 13:15:48 -0500
+Processing by Api::V1::DoctorsController#show as JSON
+  Parameters: {"id" => "1"}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='show',application='Csc411SemesterProject',controller='doctors'*/[0m
+  ↳ app/controllers/api/v1/doctors_controller.rb:10:in 'Api::V1::DoctorsController#show'
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-27 13:15:51 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 3ms (Views: 0.0ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_tests?laboratory_id=3" for ::1 at 2026-03-27 13:15:59 -0500
+Processing by Api::V1::LabTestsController#index as JSON
+  Parameters: {"laboratory_id" => "3"}
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_tests'*/[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+  [1m[36mLaboratory Load (0.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_tests'*/[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+  [1m[36mCACHE Laboratory Load (0.0ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1[0m
+  ↳ app/controllers/api/v1/lab_tests_controller.rb:10:in 'Api::V1::LabTestsController#index'
+Completed 200 OK in 11ms (Views: 0.2ms | ActiveRecord: 0.9ms (3 queries, 1 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/lab_orders" for ::1 at 2026-03-27 13:17:02 -0500
+Processing by Api::V1::LabOrdersController#create as JSON
+  Parameters: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "stat", "patient_name" => "Anthony Brother", "patient_dob" => "1991-01-14", "patient_id" => "578932043128", "patient_insurance_id" => "890338282", "clinical_notes" => "He needs help", "test_ids" => [8, 9]}}
+[31mUnpermitted parameter: :test_ids. Context: { controller: Api::V1::LabOrdersController, action: create, request: #<ActionDispatch::Request:0x0000000127e23998>, params: {"lab_order" => {"doctor_id" => "1", "laboratory_id" => "3", "priority" => "stat", "patient_name" => "Anthony Brother", "patient_dob" => "1991-01-14", "patient_id" => "578932043128", "patient_insurance_id" => "890338282", "clinical_notes" => "He needs help", "test_ids" => [8, 9]}, "controller" => "api/v1/lab_orders", "action" => "create"} }[0m
+  [1m[36mLabTest Load (0.7ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) AND "lab_tests"."laboratory_id" = 3 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:37:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mDoctor Load (1.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrder Create (2.6ms)[0m  [1m[32mINSERT INTO "lab_orders" ("doctor_id", "laboratory_id", "patient_name", "patient_dob", "patient_id", "patient_insurance_id", "status", "external_order_id", "clinical_notes", "priority", "submitted_at", "resulted_at", "created_at", "updated_at") VALUES (1, 3, 'Anthony Brother', '1991-01-14', '578932043128', '890338282', 'draft', NULL, 'He needs help', 'stat', NULL, NULL, '2026-03-27 18:17:02.903051', '2026-03-27 18:17:02.903051') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (0.7ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (3, 8, '2026-03-27 18:17:02.907592', '2026-03-27 18:17:02.907592') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mLabOrderTest Create (0.3ms)[0m  [1m[32mINSERT INTO "lab_order_tests" ("lab_order_id", "lab_test_id", "created_at", "updated_at") VALUES (3, 9, '2026-03-27 18:17:02.909177', '2026-03-27 18:17:02.909177') RETURNING "id" /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*action='create',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:40:in 'Api::V1::LabOrdersController#create'
+Completed 201 Created in 47ms (Views: 0.1ms | ActiveRecord: 7.2ms (6 queries, 0 cached) | GC: 28.3ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-27 13:17:07 -0500
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-27 13:17:07 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLabOrder Load (1.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.2ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (0.4ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 2.5ms (6 queries, 0 cached) | GC: 1.6ms)
+
+
+  [1m[36mLaboratory Load (14.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 17ms (Views: 0.0ms | ActiveRecord: 23.3ms (2 queries, 0 cached) | GC: 1.2ms)
+
+
+Started POST "/api/v1/lab_orders/3/transmit" for ::1 at 2026-03-27 13:17:09 -0500
+Processing by Api::V1::LabOrdersController#transmit as JSON
+  Parameters: {"id" => "3", "lab_order" => {}}
+  [1m[36mLabOrder Load (1.2ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:48:in 'Api::V1::LabOrdersController#transmit'
+  [1m[36mLabTest Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:9:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:11:in 'Labs::OrderTransmissionService#call'
+  [1m[36mDoctor Load (0.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:36:in 'Labs::BaseAdapter#build_order_payload'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" INNER JOIN "lab_order_tests" ON "lab_tests"."id" = "lab_order_tests"."lab_test_id" WHERE "lab_order_tests"."lab_order_id" = 3 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/base_adapter.rb:40:in 'Enumerable#map'
+[FileAdapter] Wrote order to /Users/enwoke/Desktop/Github/CSC-411-Semester-Project/storage/lab_outbox/3/order_3_1774635429.hl7
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Update (21.4ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'submitted', "external_order_id" = 'order_3_1774635429.hl7', "submitted_at" = '2026-03-27 18:17:09.891076', "updated_at" = '2026-03-27 18:17:09.891621' WHERE "lab_orders"."id" = 3 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/services/labs/order_transmission_service.rb:15:in 'Labs::OrderTransmissionService#call'
+  [1m[36mLabOrder Load (0.2ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 3 LIMIT 1 /*action='transmit',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:52:in 'Api::V1::LabOrdersController#transmit'
+Completed 200 OK in 54ms (Views: 0.2ms | ActiveRecord: 26.4ms (7 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/api/v1/lab_orders" for ::1 at 2026-03-27 13:17:11 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mLabOrder Load (0.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+  [1m[36mLabResult Load (1.5ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:7:in 'Api::V1::LabOrdersController#index'
+Completed 200 OK in 16ms (Views: 0.2ms | ActiveRecord: 3.5ms (6 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/lab_results" for ::1 at 2026-03-27 13:17:16 -0500
+Processing by Api::V1::LabResultsController#index as JSON
+  [1m[36mLabResult Load (0.3ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" ORDER BY "lab_results"."received_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/lab_results_controller.rb:7:in 'Api::V1::LabResultsController#index'
+Completed 200 OK in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+Migrating to AddRoleToDoctors (20260330000001)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mALTER TABLE "doctors" ADD "role" character varying DEFAULT 'doctor' NOT NULL /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE INDEX "index_doctors_on_role" ON "doctors" ("role") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000001') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to AddFieldsToLabResults (20260330000002)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mALTER TABLE "lab_results" ADD "accession_number" character varying /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mALTER TABLE "lab_results" ADD "abnormal_flag" boolean DEFAULT FALSE NOT NULL /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mALTER TABLE "lab_results" ADD "acknowledged_at" timestamp(6) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mALTER TABLE "lab_results" ADD "acknowledged_by_id" integer /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_lab_results_on_accession_number" ON "lab_results" ("accession_number") WHERE accession_number IS NOT NULL /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000002') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to AddTransmissionFieldsToLabOrders (20260330000003)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mALTER TABLE "lab_orders" ADD "transmission_attempts" integer DEFAULT 0 NOT NULL /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mALTER TABLE "lab_orders" ADD "last_error" text /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000003') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateOrderStatusHistories (20260330000004)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (6.9ms)[0m  [1m[35mCREATE TABLE "order_status_histories" ("id" bigserial primary key, "lab_order_id" bigint NOT NULL, "from_status" character varying, "to_status" character varying NOT NULL, "changed_by_id" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_d2bae76cd1"
+FOREIGN KEY ("lab_order_id")
+  REFERENCES "lab_orders" ("id")
+) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_order_status_histories_on_lab_order_id" ON "order_status_histories" ("lab_order_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000004') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateAuditLogs (20260330000005)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE TABLE "audit_logs" ("id" bigserial primary key, "doctor_id" integer, "action" character varying NOT NULL, "resource_type" character varying NOT NULL, "resource_id" integer, "metadata" jsonb DEFAULT '{}' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE INDEX "index_audit_logs_on_resource_type_and_resource_id" ON "audit_logs" ("resource_type", "resource_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_audit_logs_on_doctor_id" ON "audit_logs" ("doctor_id") /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE INDEX "index_audit_logs_on_action" ON "audit_logs" ("action") /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000005') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+Migrating to CreateUnmatchedResults (20260330000006)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE TABLE "unmatched_results" ("id" bigserial primary key, "raw_payload" text, "raw_format" character varying, "reason" character varying NOT NULL, "parsed_data" jsonb DEFAULT '{}' NOT NULL, "received_at" timestamp(6), "reviewed" boolean DEFAULT FALSE NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260330000006') RETURNING "version" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (2.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Quest Diagnostics' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'LabCorp' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Regional Hospital Lab' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Comprehensive Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Lipid Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Hemoglobin A1C' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Thyroid Stimulating Hormone' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Basic Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Urinalysis' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (1.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '0000000001' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."npi" = '0000000001' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."email" = 'admin@medlab.com' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Create (1.6ms)[0m  [1m[32mINSERT INTO "doctors" ("name", "npi", "email", "specialty", "password_digest", "created_at", "updated_at", "role") VALUES ('Admin User', '0000000001', 'admin@medlab.com', 'Administration', '$2a$12$AJIaZY9ngvcT49f9PYtQceUt.gKiFYSjg7Bf0YUMHdSX4.a29eRIS', '2026-03-30 05:44:08.039467', '2026-03-30 05:44:08.039467', 'admin') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "doctors" /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8170423870925305185) /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Quest Diagnostics' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'LabCorp' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Regional Hospital Lab' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.8ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Comprehensive Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Lipid Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 1 AND "lab_tests"."name" = 'Hemoglobin A1C' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Thyroid Stimulating Hormone' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 2 AND "lab_tests"."name" = 'Basic Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Urinalysis' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 3 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (1.0ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (0.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '0000000001' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "doctors" /*application='Csc411SemesterProject'*/[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+Started POST "/api/v1/auth/login" for ::1 at 2026-03-30 00:49:23 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email" => "[FILTERED]", "password" => "[FILTERED]", "auth" => {"email" => "[FILTERED]", "password" => "[FILTERED]"}}
+  [1m[36mDoctor Load (1.0ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."email" = 'jane.smith@example.com' LIMIT 1 /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:5:in 'Api::V1::AuthController#login'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+  [1m[36mAuditLog Create (9.0ms)[0m  [1m[32mINSERT INTO "audit_logs" ("doctor_id", "action", "resource_type", "resource_id", "metadata", "created_at", "updated_at") VALUES (1, 'login', 'Doctor', 1, '{"ip":"::1"}', '2026-03-30 05:49:23.807116', '2026-03-30 05:49:23.807116') RETURNING "id" /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+Completed 200 OK in 225ms (Views: 0.2ms | ActiveRecord: 23.7ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/login" for ::1 at 2026-03-30 00:49:48 -0500
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email" => "[FILTERED]", "password" => "[FILTERED]", "auth" => {"email" => "[FILTERED]", "password" => "[FILTERED]"}}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."email" = 'jane.smith@example.com' LIMIT 1 /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:5:in 'Api::V1::AuthController#login'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+  [1m[36mAuditLog Create (0.8ms)[0m  [1m[32mINSERT INTO "audit_logs" ("doctor_id", "action", "resource_type", "resource_id", "metadata", "created_at", "updated_at") VALUES (1, 'login', 'Doctor', 1, '{"ip":"::1"}', '2026-03-30 05:49:48.674462', '2026-03-30 05:49:48.674462') RETURNING "id" /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*action='login',application='Csc411SemesterProject',controller='auth'*/[0m
+  ↳ app/controllers/api/v1/auth_controller.rb:8:in 'Api::V1::AuthController#login'
+Completed 200 OK in 204ms (Views: 0.0ms | ActiveRecord: 2.0ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:49:48 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:49:48 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (1.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (32.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLaboratory Load (0.7ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrderTest Load (0.7ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.8ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 56ms (Views: 0.1ms | ActiveRecord: 55.1ms (3 queries, 0 cached) | GC: 10.0ms)
+
+
+  [1m[36mLabResult Load (0.8ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 62ms (Views: 0.1ms | ActiveRecord: 13.2ms (7 queries, 0 cached) | GC: 10.4ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:49:49 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:49:49 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (0.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.6ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (1.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (0.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.8ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLaboratory Load (1.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 12ms (Views: 0.1ms | ActiveRecord: 2.6ms (3 queries, 0 cached) | GC: 0.7ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.4ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 21ms (Views: 0.1ms | ActiveRecord: 3.9ms (7 queries, 0 cached) | GC: 1.0ms)
+
+
+Started POST "/api/v1/lab_orders/3/cancel" for ::1 at 2026-03-30 00:50:00 -0500
+Processing by Api::V1::LabOrdersController#cancel as JSON
+  Parameters: {"id" => "3", "lab_order" => {}}
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 3 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:123:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:130:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/models/lab_order.rb:35:in 'LabOrder#track_status_change'
+  [1m[36mLabOrder Update (0.7ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'error', "updated_at" = '2026-03-30 05:50:00.264278', "last_error" = 'Cancelled by doctor Dr. Jane Smith' WHERE "lab_orders"."id" = 3 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mOrderStatusHistory Create (1.2ms)[0m  [1m[32mINSERT INTO "order_status_histories" ("lab_order_id", "from_status", "to_status", "changed_by_id", "created_at", "updated_at") VALUES (3, 'submitted', 'error', NULL, '2026-03-30 05:50:00.274252', '2026-03-30 05:50:00.274252') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mAuditLog Create (0.7ms)[0m  [1m[32mINSERT INTO "audit_logs" ("doctor_id", "action", "resource_type", "resource_id", "metadata", "created_at", "updated_at") VALUES (1, 'order_cancelled', 'LabOrder', 3, '{}', '2026-03-30 05:50:00.276780', '2026-03-30 05:50:00.276780') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+Completed 200 OK in 34ms (Views: 0.1ms | ActiveRecord: 6.2ms (6 queries, 0 cached) | GC: 0.8ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:01 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.3ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.4ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.7ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 25ms (Views: 0.1ms | ActiveRecord: 2.9ms (7 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:50:01 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:01 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  Parameters: {"doctor_id" => "1"}
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLaboratory Load (0.6ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mLabOrder Load (1.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.8ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.9ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 13ms (Views: 0.1ms | ActiveRecord: 4.6ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/lab_orders/2/cancel" for ::1 at 2026-03-30 00:50:04 -0500
+Processing by Api::V1::LabOrdersController#cancel as JSON
+  Parameters: {"id" => "2", "lab_order" => {}}
+  [1m[36mDoctor Load (0.5ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 2 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:123:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:130:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mLabOrder Update (3.2ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'error', "updated_at" = '2026-03-30 05:50:04.185699', "last_error" = 'Cancelled by doctor Dr. Jane Smith' WHERE "lab_orders"."id" = 2 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mOrderStatusHistory Create (0.8ms)[0m  [1m[32mINSERT INTO "order_status_histories" ("lab_order_id", "from_status", "to_status", "changed_by_id", "created_at", "updated_at") VALUES (2, 'submitted', 'error', NULL, '2026-03-30 05:50:04.191938', '2026-03-30 05:50:04.191938') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mAuditLog Create (1.3ms)[0m  [1m[32mINSERT INTO "audit_logs" ("doctor_id", "action", "resource_type", "resource_id", "metadata", "created_at", "updated_at") VALUES (1, 'order_cancelled', 'LabOrder', 2, '{}', '2026-03-30 05:50:04.196958', '2026-03-30 05:50:04.196958') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+Completed 200 OK in 23ms (Views: 0.1ms | ActiveRecord: 7.6ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:05 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.7ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.3ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 17ms (Views: 0.1ms | ActiveRecord: 2.6ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/lab_orders/1/cancel" for ::1 at 2026-03-30 00:50:09 -0500
+Processing by Api::V1::LabOrdersController#cancel as JSON
+  Parameters: {"id" => "1", "lab_order" => {}}
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.2ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."id" = 1 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:123:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 LIMIT 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:130:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mLabOrder Update (2.8ms)[0m  [1m[33mUPDATE "lab_orders" SET "status" = 'error', "updated_at" = '2026-03-30 05:50:09.068269', "last_error" = 'Cancelled by doctor Dr. Jane Smith' WHERE "lab_orders"."id" = 1 /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mOrderStatusHistory Create (0.4ms)[0m  [1m[32mINSERT INTO "order_status_histories" ("lab_order_id", "from_status", "to_status", "changed_by_id", "created_at", "updated_at") VALUES (1, 'submitted', 'error', NULL, '2026-03-30 05:50:09.075043', '2026-03-30 05:50:09.075043') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:139:in 'Api::V1::LabOrdersController#cancel'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mAuditLog Create (1.4ms)[0m  [1m[32mINSERT INTO "audit_logs" ("doctor_id", "action", "resource_type", "resource_id", "metadata", "created_at", "updated_at") VALUES (1, 'order_cancelled', 'LabOrder', 1, '{}', '2026-03-30 05:50:09.079932', '2026-03-30 05:50:09.079932') RETURNING "id" /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*action='cancel',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:29:in 'Api::V1::BaseController#log_audit'
+Completed 200 OK in 22ms (Views: 0.1ms | ActiveRecord: 6.6ms (6 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:10 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.3ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.8ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.3ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 18ms (Views: 0.1ms | ActiveRecord: 2.9ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:11 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (0.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.5ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 2.2ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_results" for ::1 at 2026-03-30 00:50:19 -0500
+Processing by Api::V1::LabResultsController#index as JSON
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabResult Load (0.8ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" ORDER BY "lab_results"."received_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/lab_results_controller.rb:10:in 'Api::V1::LabResultsController#index'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 1.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_results" for ::1 at 2026-03-30 00:50:20 -0500
+Processing by Api::V1::LabResultsController#index as JSON
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" ORDER BY "lab_results"."received_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_results'*/[0m
+  ↳ app/controllers/api/v1/lab_results_controller.rb:10:in 'Api::V1::LabResultsController#index'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:50:21 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:21 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mDoctor Load (1.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  Parameters: {"doctor_id" => "1"}
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (1.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (1.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  [1m[36mLabTest Load (0.5ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 13ms (Views: 0.1ms | ActiveRecord: 2.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mDoctor Load (0.9ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.4ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 19ms (Views: 0.1ms | ActiveRecord: 5.1ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:56 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:50:56 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (1.7ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (1.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLaboratory Load (0.7ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (0.8ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.7ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (0.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 3.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.5ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 22ms (Views: 0.1ms | ActiveRecord: 4.1ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:50:58 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:58 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+Processing by Api::V1::LabOrdersController#index as JSON
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mLaboratory Load (0.9ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabTest Load (1.6ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (0.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 13ms (Views: 0.1ms | ActiveRecord: 3.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.1ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.5ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 2.4ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:50:59 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:50:59 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (1.7ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (1.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (1.1ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (1.0ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (0.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 9ms (Views: 0.1ms | ActiveRecord: 2.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.5ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.4ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.4ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 19ms (Views: 0.1ms | ActiveRecord: 4.6ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:51:01 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:51:01 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+Processing by Api::V1::LabOrdersController#index as JSON
+  [1m[36mDoctor Load (1.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  Parameters: {"doctor_id" => "1"}
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (2.9ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  [1m[36mLaboratory Load (0.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (0.9ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 1.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mDoctor Load (1.0ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 18ms (Views: 0.2ms | ActiveRecord: 5.6ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='Csc411SemesterProject'*/[0m
+  [1m[35m (7852.8ms)[0m  [1m[35mDROP DATABASE IF EXISTS "csc_411_semester_project_development" /*application='Csc411SemesterProject'*/[0m
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:52:25 -0500
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:52:25 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (0.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mLabOrder Load (1.4ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mDoctor Load (1.6ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (0.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (1.5ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLaboratory Load (0.7ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.9ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrderTest Load (0.8ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 11ms (Views: 0.1ms | ActiveRecord: 4.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 19ms (Views: 0.0ms | ActiveRecord: 4.5ms (7 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:52:28 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:52:28 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (0.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (1.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLabOrder Load (1.1ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.6ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (1.4ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (1.9ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLaboratory Load (1.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 16ms (Views: 0.1ms | ActiveRecord: 4.3ms (3 queries, 0 cached) | GC: 5.1ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.5ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.3ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 34ms (Views: 0.6ms | ActiveRecord: 5.6ms (7 queries, 0 cached) | GC: 13.3ms)
+
+
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:52:34 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:52:34 -0500
+Processing by Api::V1::LaboratoriesController#index as JSON
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+  [1m[36mDoctor Load (1.0ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (1.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mLaboratory Load (0.6ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."active" = TRUE /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mLabOrder Load (0.7ms)[0m  [1m[34mSELECT "lab_orders".* FROM "lab_orders" WHERE "lab_orders"."doctor_id" = 1 ORDER BY "lab_orders"."created_at" DESC /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.7ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" IN (1, 2, 3) /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+  ↳ app/controllers/api/v1/laboratories_controller.rb:6:in 'Api::V1::LaboratoriesController#index'
+  [1m[36mDoctor Load (1.3ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+Completed 200 OK in 26ms (Views: 0.1ms | ActiveRecord: 2.3ms (3 queries, 0 cached) | GC: 15.2ms)
+
+
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLaboratory Load (0.3ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."id" = 3 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabOrderTest Load (0.3ms)[0m  [1m[34mSELECT "lab_order_tests".* FROM "lab_order_tests" WHERE "lab_order_tests"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."id" IN (8, 9) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+  [1m[36mLabResult Load (0.2ms)[0m  [1m[34mSELECT "lab_results".* FROM "lab_results" WHERE "lab_results"."lab_order_id" IN (3, 2, 1) /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/lab_orders_controller.rb:15:in 'Enumerable#map'
+Completed 200 OK in 31ms (Views: 0.1ms | ActiveRecord: 4.1ms (7 queries, 0 cached) | GC: 15.1ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mAuditLog Delete All (1.4ms)[0m  [1m[31mDELETE FROM "audit_logs" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mOrderStatusHistory Delete All (0.8ms)[0m  [1m[31mDELETE FROM "order_status_histories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mUnmatchedResult Delete All (0.5ms)[0m  [1m[31mDELETE FROM "unmatched_results" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabResult Delete All (0.6ms)[0m  [1m[31mDELETE FROM "lab_results" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabOrderTest Delete All (0.6ms)[0m  [1m[31mDELETE FROM "lab_order_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabOrder Delete All (1.4ms)[0m  [1m[31mDELETE FROM "lab_orders" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Delete All (0.7ms)[0m  [1m[31mDELETE FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Delete All (1.0ms)[0m  [1m[31mDELETE FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Delete All (0.9ms)[0m  [1m[31mDELETE FROM "doctors" /*application='Csc411SemesterProject'*/[0m
+Started GET "/api/v1/laboratories" for ::1 at 2026-03-30 00:52:34 -0500
+Started GET "/api/v1/lab_orders?doctor_id=1" for ::1 at 2026-03-30 00:52:34 -0500
+Processing by Api::V1::LabOrdersController#index as JSON
+  Parameters: {"doctor_id" => "1"}
+Processing by Api::V1::LaboratoriesController#index as JSON
+  [1m[36mDoctor Load (1.1ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='lab_orders'*/[0m
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+  [1m[36mDoctor Load (0.8ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."id" = 1 LIMIT 1 /*action='index',application='Csc411SemesterProject',controller='laboratories'*/[0m
+Filter chain halted as :authenticate_request! rendered or redirected
+  ↳ app/controllers/api/v1/base_controller.rb:14:in 'Api::V1::BaseController#authenticate_request!'
+Completed 401 Unauthorized in 5ms (Views: 0.1ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Filter chain halted as :authenticate_request! rendered or redirected
+Completed 401 Unauthorized in 4ms (Views: 0.1ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.4ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Quest Diagnostics' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.5ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('Quest Diagnostics', 'rest', 'https://api.questdiagnostics.com/v1', 'json', 'json', NULL, TRUE, '2026-03-30 05:52:40.512839', '2026-03-30 05:52:40.512839') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'LabCorp' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.7ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('LabCorp', 'rest', 'https://api.labcorp.com/v1', 'json', 'json', NULL, TRUE, '2026-03-30 05:52:40.515429', '2026-03-30 05:52:40.515429') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Load (0.2ms)[0m  [1m[34mSELECT "laboratories".* FROM "laboratories" WHERE "laboratories"."name" = 'Regional Hospital Lab' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Create (0.6ms)[0m  [1m[32mINSERT INTO "laboratories" ("name", "adapter_type", "endpoint_url", "order_format", "result_format", "api_key_encrypted", "active", "created_at", "updated_at") VALUES ('Regional Hospital Lab', 'file', NULL, 'hl7', 'hl7', NULL, TRUE, '2026-03-30 05:52:40.517506', '2026-03-30 05:52:40.517506') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.9ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 4 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (2.1ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (4, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 25.0, '2026-03-30 05:52:40.528231', '2026-03-30 05:52:40.528231') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 4 AND "lab_tests"."name" = 'Comprehensive Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.7ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (4, 'Comprehensive Metabolic Panel', '24323-8', '80053', NULL, 35.0, '2026-03-30 05:52:40.532170', '2026-03-30 05:52:40.532170') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.1ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 4 AND "lab_tests"."name" = 'Lipid Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.8ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (4, 'Lipid Panel', '57698-3', '80061', NULL, 30.0, '2026-03-30 05:52:40.534280', '2026-03-30 05:52:40.534280') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 4 AND "lab_tests"."name" = 'Hemoglobin A1C' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.8ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (4, 'Hemoglobin A1C', '59261-8', '83036', NULL, 28.0, '2026-03-30 05:52:40.536835', '2026-03-30 05:52:40.536835') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 5 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.8ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (5, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 22.0, '2026-03-30 05:52:40.547741', '2026-03-30 05:52:40.547741') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 5 AND "lab_tests"."name" = 'Thyroid Stimulating Hormone' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (1.0ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (5, 'Thyroid Stimulating Hormone', '11580-8', '84443', NULL, 40.0, '2026-03-30 05:52:40.550127', '2026-03-30 05:52:40.550127') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.2ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 5 AND "lab_tests"."name" = 'Basic Metabolic Panel' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.7ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (5, 'Basic Metabolic Panel', '51990-0', '80048', NULL, 20.0, '2026-03-30 05:52:40.552843', '2026-03-30 05:52:40.552843') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 6 AND "lab_tests"."name" = 'Urinalysis' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (0.7ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (6, 'Urinalysis', '24357-6', '81001', NULL, 15.0, '2026-03-30 05:52:40.555711', '2026-03-30 05:52:40.555711') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Load (0.3ms)[0m  [1m[34mSELECT "lab_tests".* FROM "lab_tests" WHERE "lab_tests"."laboratory_id" = 6 AND "lab_tests"."name" = 'Complete Blood Count (CBC)' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Create (1.0ms)[0m  [1m[32mINSERT INTO "lab_tests" ("laboratory_id", "name", "loinc_code", "cpt_code", "description", "price", "created_at", "updated_at") VALUES (6, 'Complete Blood Count (CBC)', '58410-2', '85025', NULL, 20.0, '2026-03-30 05:52:40.558056', '2026-03-30 05:52:40.558056') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (0.9ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."npi" = '1234567890' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."email" = 'jane.smith@example.com' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Create (0.4ms)[0m  [1m[32mINSERT INTO "doctors" ("name", "npi", "email", "specialty", "password_digest", "created_at", "updated_at", "role") VALUES ('Dr. Jane Smith', '1234567890', 'jane.smith@example.com', 'Internal Medicine', '$2a$12$Wr1wJMI/C/oAYLpz4tdFze/KRuUq.60YgAk9M8C6NNjHusPPZZtVO', '2026-03-30 05:52:40.746549', '2026-03-30 05:52:40.746549', 'doctor') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Load (0.2ms)[0m  [1m[34mSELECT "doctors".* FROM "doctors" WHERE "doctors"."npi" = '0000000001' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."npi" = '0000000001' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "doctors" WHERE "doctors"."email" = 'admin@medlab.com' LIMIT 1 /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Create (0.2ms)[0m  [1m[32mINSERT INTO "doctors" ("name", "npi", "email", "specialty", "password_digest", "created_at", "updated_at", "role") VALUES ('Admin User', '0000000001', 'admin@medlab.com', 'Administration', '$2a$12$oZomUgBlr0x51AwjHUDPBu64Iu1UVSTsZstQ7yANbYt50mK3EQESK', '2026-03-30 05:52:40.923790', '2026-03-30 05:52:40.923790', 'admin') RETURNING "id" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLaboratory Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "laboratories" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mLabTest Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "lab_tests" /*application='Csc411SemesterProject'*/[0m
+  [1m[36mDoctor Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "doctors" /*application='Csc411SemesterProject'*/[0m

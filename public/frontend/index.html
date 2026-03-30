@@ -13,28 +13,43 @@
       <a href="index.html">Dashboard</a>
       <a href="order.html">New Order</a>
       <a href="results.html">Results</a>
+      <span id="userBadge" style="margin-left:auto; font-size:0.85rem; color:#cce;"></span>
+      <button onclick="logout()" style="margin-left:12px; font-size:0.8rem;">Logout</button>
     </nav>
   </header>
 
   <main>
-    <section class="card">
-      <h2>Doctor</h2>
-      <label>Doctor ID: <input type="number" id="doctorId" value="1" /></label>
-      <button onclick="loadDoctor()">Load</button>
-      <pre id="doctorInfo"></pre>
-    </section>
-
+    <!-- US1: Lab Directory with search -->
     <section class="card">
       <h2>Available Laboratories</h2>
-      <button onclick="loadLabs()">Refresh Labs</button>
-      <div id="labList"></div>
+      <input type="text" id="labSearch" placeholder="Search by name or test…" oninput="filterLabs()" style="width:100%; margin-bottom:8px;" />
+      <div id="labList"><em>Loading…</em></div>
     </section>
 
+    <!-- US13: Doctor dashboard with status/date filtering -->
     <section class="card">
-      <h2>Recent Orders</h2>
-      <button onclick="loadOrders()">Refresh Orders</button>
+      <h2>My Orders</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <select id="statusFilter" onchange="loadOrders()">
+          <option value="">All statuses</option>
+          <option value="draft">Draft</option>
+          <option value="submitted">Submitted</option>
+          <option value="acknowledged">Acknowledged</option>
+          <option value="in_progress">In Progress</option>
+          <option value="resulted">Resulted</option>
+          <option value="error">Failed</option>
+        </select>
+        <input type="date" id="fromDate" onchange="loadOrders()" placeholder="From date" />
+        <input type="date" id="toDate"   onchange="loadOrders()" placeholder="To date" />
+        <button onclick="loadOrders()">Refresh</button>
+      </div>
       <table id="ordersTable">
-        <thead><tr><th>ID</th><th>Patient</th><th>Lab</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+        <thead>
+          <tr>
+            <th>ID</th><th>Patient</th><th>Lab</th><th>Tests</th>
+            <th>Status</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
         <tbody id="ordersBody"></tbody>
       </table>
     </section>
@@ -43,50 +58,121 @@
   <script src="api.js"></script>
   <script src="app.js"></script>
   <script>
+    API.requireAuth();
+
+    let allLabs = [];
+
     document.addEventListener("DOMContentLoaded", () => {
+      const doc = API.currentDoctor();
+      if (doc) document.getElementById("userBadge").textContent = `${doc.name} (${doc.role})`;
       loadLabs();
       loadOrders();
     });
 
-    async function loadDoctor() {
-      const id = document.getElementById("doctorId").value;
-      const data = await API.get(`/api/v1/doctors/${id}`);
-      document.getElementById("doctorInfo").textContent = JSON.stringify(data, null, 2);
+    function logout() {
+      localStorage.removeItem("medlab_token");
+      localStorage.removeItem("medlab_doctor");
+      window.location.href = "login.html";
     }
 
+    // US1: Lab directory – fetch from API, fall back to local JSON
     async function loadLabs() {
-      const labs = await API.get("/api/v1/laboratories");
-      const div = document.getElementById("labList");
-      div.innerHTML = labs.map(lab =>
-        `<div class="lab-card">
-          <strong>${lab.name}</strong>
-          <span class="badge ${lab.adapter_type}">${lab.adapter_type.toUpperCase()}</span>
-          <span>${lab.lab_tests?.length ?? 0} tests available</span>
-          <a href="order.html?lab_id=${lab.id}">Order from this lab</a>
-        </div>`
-      ).join("");
+      try {
+        allLabs = await API.get("/api/v1/laboratories");
+        if (!Array.isArray(allLabs) || allLabs.length === 0) throw new Error("empty");
+      } catch {
+        const res = await fetch("labs.json");
+        allLabs = await res.json();
+      }
+      renderLabs(allLabs);
     }
 
+    function filterLabs() {
+      const q = document.getElementById("labSearch").value.toLowerCase();
+      const filtered = allLabs.filter(lab =>
+        lab.name.toLowerCase().includes(q) ||
+        (lab.lab_tests || []).some(t => t.name.toLowerCase().includes(q))
+      );
+      renderLabs(filtered);
+    }
+
+    function renderLabs(labs) {
+      document.getElementById("labList").innerHTML = labs.length
+        ? labs.map(lab => `
+            <div class="lab-card">
+              <strong>${lab.name}</strong>
+              <span class="badge ${lab.adapter_type}">${lab.adapter_type.toUpperCase()}</span>
+              <span>${(lab.lab_tests || []).length} tests available</span>
+              <a href="order.html?lab_id=${lab.id}">Order from this lab</a>
+            </div>`).join("")
+        : "<p>No laboratories match your search.</p>";
+    }
+
+    // US13: Load orders filtered by status/date
     async function loadOrders() {
-      const orders = await API.get("/api/v1/lab_orders");
-      const tbody = document.getElementById("ordersBody");
-      tbody.innerHTML = orders.map(o =>
-        `<tr>
+      const doc    = API.currentDoctor();
+      const status = document.getElementById("statusFilter").value;
+      const from   = document.getElementById("fromDate").value;
+      const to     = document.getElementById("toDate").value;
+
+      let qs = doc ? `doctor_id=${doc.id}` : "";
+      if (status) qs += `&status=${status}`;
+      if (from)   qs += `&from_date=${from}`;
+      if (to)     qs += `&to_date=${to}`;
+
+      const orders = await API.get(`/api/v1/lab_orders?${qs}`);
+      const tbody  = document.getElementById("ordersBody");
+
+      if (!Array.isArray(orders) || orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">No orders found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => {
+        const tests   = (o.lab_tests || []).map(t => t.name).join(", ") || "—";
+        const delayed = o.delayed ? `<span class="badge delayed" title="Overdue">⚠ Delayed</span>` : "";
+        const actions = [];
+
+        if (o.status === "draft")
+          actions.push(`<button onclick="transmitOrder(${o.id})">Transmit</button>`);
+        if (o.status === "error")
+          actions.push(`<button onclick="retryOrder(${o.id})" class="retry-btn">Retry</button>`);
+        if (["draft","submitted"].includes(o.status))
+          actions.push(`<button onclick="cancelOrder(${o.id})" class="cancel-btn">Cancel</button>`);
+        if (o.lab_result)
+          actions.push(`<a href="results.html?order_id=${o.id}">View Results</a>`);
+
+        return `<tr>
           <td>${o.id}</td>
           <td>${o.patient_name}</td>
-          <td>${o.laboratory?.name ?? "-"}</td>
-          <td><span class="status ${o.status}">${o.status}</span></td>
+          <td>${o.laboratory?.name ?? "—"}</td>
+          <td title="${tests}" style="max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${tests}</td>
+          <td><span class="status ${o.status}">${o.status}</span>${delayed}</td>
           <td>${new Date(o.created_at).toLocaleDateString()}</td>
-          <td>
-            ${o.status === "draft" ? `<button onclick="transmitOrder(${o.id})">Transmit</button>` : ""}
-            ${o.lab_result ? `<a href="results.html?order_id=${o.id}">View Results</a>` : ""}
-          </td>
-        </tr>`
-      ).join("");
+          <td class="action-cell">${actions.join(" ")}</td>
+        </tr>`;
+      }).join("");
     }
 
     async function transmitOrder(id) {
+      if (!confirm("Transmit this order to the lab?")) return;
       const res = await API.post(`/api/v1/lab_orders/${id}/transmit`, {});
+      alert(res.message || res.error);
+      loadOrders();
+    }
+
+    // US11: Manual retry for failed orders
+    async function retryOrder(id) {
+      if (!confirm("Retry transmitting this failed order?")) return;
+      const res = await API.post(`/api/v1/lab_orders/${id}/retry_transmission`, {});
+      alert(res.message || res.error);
+      loadOrders();
+    }
+
+    // US10: Cancel order
+    async function cancelOrder(id) {
+      if (!confirm("Cancel this order? This cannot be undone.")) return;
+      const res = await API.post(`/api/v1/lab_orders/${id}/cancel`, {});
       alert(res.message || res.error);
       loadOrders();
     }

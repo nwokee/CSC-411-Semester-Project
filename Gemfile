@@ -13,6 +13,9 @@ gem "rack-cors"
 gem "bcrypt", "~> 3.1.7"
 gem "httparty"
 gem "jbuilder"
+gem "jwt", "~> 2.8"
+gem "prawn", "~> 2.5"
+gem "prawn-table", "~> 0.2"
 
 gem "kamal", require: false
 gem "thruster", require: false

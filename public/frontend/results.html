@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lab Results</title>
+  <title>Lab Results – MedLab</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,13 +13,14 @@
       <a href="index.html">Dashboard</a>
       <a href="order.html">New Order</a>
       <a href="results.html">Results</a>
+      <button onclick="logout()" style="margin-left:auto; font-size:0.8rem;">Logout</button>
     </nav>
   </header>
 
   <main>
     <section class="card">
       <h2>Lab Results</h2>
-      <div id="resultsList"></div>
+      <div id="resultsList"><em>Loading…</em></div>
     </section>
 
     <section class="card" id="detailCard" style="display:none">
@@ -30,55 +31,143 @@
 
   <script src="api.js"></script>
   <script>
+    API.requireAuth();
+
+    function logout() {
+      localStorage.removeItem("medlab_token");
+      localStorage.removeItem("medlab_doctor");
+      window.location.href = "login.html";
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
-      const params = new URLSearchParams(location.search);
       await loadResults();
+      const params = new URLSearchParams(location.search);
       if (params.get("order_id")) showOrderResult(params.get("order_id"));
     });
 
     async function loadResults() {
       const results = await API.get("/api/v1/lab_results");
       const div = document.getElementById("resultsList");
-      if (!results.length) {
-        div.innerHTML = "<p>No results yet.</p>";
-        return;
-      }
+      if (!results.length) { div.innerHTML = "<p>No results yet.</p>"; return; }
+
       div.innerHTML = `<table>
-        <thead><tr><th>Result ID</th><th>Patient</th><th>Lab</th><th>Status</th><th>Received</th><th></th></tr></thead>
+        <thead><tr>
+          <th>ID</th><th>Patient</th><th>Lab</th><th>Status</th>
+          <th>Abnormal</th><th>Received</th><th>Actions</th>
+        </tr></thead>
         <tbody>
-          ${results.map(r => `<tr>
-            <td>${r.id}</td>
-            <td>${r.lab_order?.patient_name ?? "-"}</td>
-            <td>${r.lab_order?.laboratory?.name ?? "-"}</td>
-            <td><span class="status ${r.status}">${r.status}</span></td>
-            <td>${r.received_at ? new Date(r.received_at).toLocaleString() : "—"}</td>
-            <td><button onclick="showDetail(${r.id})">View</button></td>
-          </tr>`).join("")}
+          ${results.map(r => {
+            const abnormalBadge = r.abnormal_flag
+              ? `<span class="badge abnormal">⚠ ABNORMAL</span>`
+              : `<span class="badge normal">Normal</span>`;
+            const ackNeeded = r.abnormal_flag && !r.acknowledged_at;
+            return `<tr class="${r.abnormal_flag ? "row-abnormal" : ""}">
+              <td>${r.id}</td>
+              <td>${r.lab_order?.patient_name ?? "—"}</td>
+              <td>${r.lab_order?.laboratory?.name ?? "—"}</td>
+              <td><span class="status ${r.status}">${r.status}</span></td>
+              <td>${abnormalBadge}</td>
+              <td>${r.received_at ? new Date(r.received_at).toLocaleString() : "—"}</td>
+              <td class="action-cell">
+                <button onclick="showDetail(${r.id})">View</button>
+                ${ackNeeded ? `<button onclick="acknowledge(${r.id})" class="ack-btn">Acknowledge</button>` : ""}
+                <button onclick="exportPdf(${r.id})">Export PDF</button>
+              </td>
+            </tr>`;
+          }).join("")}
         </tbody>
       </table>`;
     }
 
     async function showDetail(id) {
       const result = await API.get(`/api/v1/lab_results/${id}`);
-      const card = document.getElementById("detailCard");
-      const div  = document.getElementById("resultDetail");
-      card.style.display = "block";
+      const card   = document.getElementById("detailCard");
+      const div    = document.getElementById("resultDetail");
+
+      const observations = result.result_data?.observations || [];
+      const obsHtml = observations.length
+        ? `<table class="obs-table">
+            <thead><tr><th>Test</th><th>LOINC</th><th>Value</th><th>Unit</th><th>Ref Range</th><th>Flag</th></tr></thead>
+            <tbody>${observations.map(obs => {
+              const val  = parseFloat(obs.value);
+              const low  = obs.reference_range_low  != null ? parseFloat(obs.reference_range_low)  : null;
+              const high = obs.reference_range_high != null ? parseFloat(obs.reference_range_high) : null;
+              let flag = "Normal", flagClass = "normal";
+              if (low  !== null && val < low)  { flag = "↓ Low";  flagClass = "flag-low"; }
+              if (high !== null && val > high) { flag = "↑ High"; flagClass = "flag-high"; }
+              return `<tr class="${flagClass !== "normal" ? "row-abnormal" : ""}">
+                <td>${obs.test_name || "—"}</td>
+                <td><small>${obs.loinc_code || "—"}</small></td>
+                <td><strong>${obs.value}</strong></td>
+                <td>${obs.unit || "—"}</td>
+                <td>${low ?? "—"} – ${high ?? "—"}</td>
+                <td><span class="badge ${flagClass}">${flag}</span></td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table>`
+        : `<pre>${JSON.stringify(result.result_data, null, 2)}</pre>`;
+
+      const ackSection = result.abnormal_flag && !result.acknowledged_at
+        ? `<div class="alert-box">
+            ⚠ This result contains abnormal values. Acknowledgment required.
+            <button onclick="acknowledge(${result.id}); showDetail(${result.id})" class="ack-btn" style="margin-left:12px;">Acknowledge</button>
+           </div>`
+        : result.acknowledged_at
+        ? `<p style="color:#27ae60;">✓ Acknowledged on ${new Date(result.acknowledged_at).toLocaleString()}</p>`
+        : "";
+
       div.innerHTML = `
-        <p><strong>Patient:</strong> ${result.lab_order?.patient_name}</p>
-        <p><strong>Lab:</strong> ${result.lab_order?.laboratory?.name}</p>
-        <p><strong>Doctor:</strong> ${result.lab_order?.doctor?.name} (NPI: ${result.lab_order?.doctor?.npi})</p>
-        <p><strong>Tests ordered:</strong> ${result.lab_order?.lab_tests?.map(t => t.name).join(", ")}</p>
-        <p><strong>Status:</strong> <span class="status ${result.status}">${result.status}</span></p>
-        <p><strong>Received:</strong> ${result.received_at ? new Date(result.received_at).toLocaleString() : "—"}</p>
-        <h3>Result Data</h3>
-        <pre>${JSON.stringify(result.result_data, null, 2)}</pre>
+        ${ackSection}
+        <div style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px">Patient</h3>
+            <p><strong>${result.lab_order?.patient_name}</strong><br>
+            DOB: ${result.lab_order?.patient_dob || "—"}<br>
+            MRN: ${result.lab_order?.patient_id || "—"}</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 4px">Ordering Doctor</h3>
+            <p><strong>${result.lab_order?.doctor?.name}</strong><br>
+            NPI: ${result.lab_order?.doctor?.npi}<br>
+            ${result.lab_order?.doctor?.specialty || ""}</p>
+          </div>
+          <div>
+            <h3 style="margin:0 0 4px">Laboratory</h3>
+            <p><strong>${result.lab_order?.laboratory?.name}</strong><br>
+            Protocol: ${result.lab_order?.laboratory?.order_format?.toUpperCase() || "—"}</p>
+          </div>
+        </div>
+        <p>
+          <strong>Status:</strong> <span class="status ${result.status}">${result.status}</span>
+          &nbsp;|&nbsp; <strong>Received:</strong> ${result.received_at ? new Date(result.received_at).toLocaleString() : "—"}
+          ${result.accession_number ? `&nbsp;|&nbsp; <strong>Accession:</strong> ${result.accession_number}` : ""}
+        </p>
+        <p><strong>Tests ordered:</strong> ${(result.lab_order?.lab_tests || []).map(t => `${t.name} <small>(${t.loinc_code})</small>`).join(", ")}</p>
+        <h3>Observations</h3>
+        ${obsHtml}
+        <div style="margin-top:12px;">
+          <button onclick="exportPdf(${result.id})">Export PDF</button>
+        </div>
       `;
+      card.style.display = "block";
       card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // US9: Doctor acknowledges abnormal result
+    async function acknowledge(id) {
+      const res = await API.post(`/api/v1/lab_results/${id}/acknowledge`, {});
+      alert(res.message || "Acknowledged");
+      loadResults();
+    }
+
+    // US14: Export PDF
+    function exportPdf(id) {
+      API.download(`/api/v1/lab_results/${id}/export`);
     }
 
     async function showOrderResult(orderId) {
       const results = await API.get("/api/v1/lab_results");
-      const match = results.find(r => r.lab_order?.id == orderId);
+      const match   = (results || []).find(r => r.lab_order?.id == orderId);
       if (match) showDetail(match.id);
     }
   </script>
