@@ -73,9 +73,9 @@ module Labs
             low   = obs["reference_range_low"].presence
             high  = obs["reference_range_high"].presence
             flag  = if low && val.to_f < low.to_f then "↓ Low"
-                    elsif high && val.to_f > high.to_f then "↑ High"
-                    else "Normal"
-                    end
+            elsif high && val.to_f > high.to_f then "↑ High"
+            else "Normal"
+            end
             rows << [
               obs["test_name"].to_s,
               obs["loinc_code"].to_s,
