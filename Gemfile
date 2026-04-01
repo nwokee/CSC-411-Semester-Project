@@ -13,7 +13,7 @@ gem "rack-cors"
 gem "bcrypt", "~> 3.1.7"
 gem "httparty"
 gem "jbuilder"
-gem "jwt", "~> 2.8"
+gem "jwt", "~> 3.1"
 gem "prawn", "~> 2.5"
 gem "prawn-table", "~> 0.2"
 
